@@ -1,0 +1,37 @@
+ATUALIZAÇÃO — LISTA DAS 135 INSTITUIÇÕES + PDF + IDENTIDADE VISUAL
+
+A lista foi importada da aba “Instituições” da planilha fornecida.
+Conferência: 135 instituições em 15 municípios: 122 Regulares e 13 Integrais.
+A coluna Código SAE foi deliberadamente ignorada e não é exibida nem armazenada no aplicativo.
+A seleção é feita primeiro pelo município e depois pela instituição. A categoria aparece junto ao nome.
+
+ARQUIVOS DO PACOTE
+- index.html
+- app.js (inclui a lista das instituições)
+- sw.js
+- manifest.webmanifest
+- imagens/brasao-parana.png
+- imagens/logo-nre-amsul.png
+
+IMPLEMENTAÇÃO NO GITHUB (INTERFACE EM PORTUGUÊS)
+1. Baixe e extraia o ZIP mantendo a pasta “imagens”.
+2. Abra o repositório do Tutor Zelador e vá à guia “Código”.
+3. Clique em “Adicionar arquivo” > “Carregar arquivos”.
+4. Envie/substitua index.html, app.js, sw.js e manifest.webmanifest.
+5. Envie também a pasta “imagens” mantendo os dois PNGs dentro dela.
+6. Em “Mensagem de confirmação”, escreva: Atualiza cadastro de escolas e relatório PDF.
+7. Clique em “Confirmar alterações”.
+8. Aguarde a publicação do GitHub Pages.
+
+TESTE
+1. Abra o endereço publicado e atualize a página.
+2. Se a lista antiga continuar aparecendo, feche a aba e abra novamente; o service worker agora usa uma nova versão de cache.
+3. Em “Identificação da visita”, escolha primeiro o Município e depois a Instituição de ensino.
+4. Confirme que a categoria aparece e registre uma ocorrência de teste.
+5. Gere o relatório em PDF.
+
+IMPORTANTE
+- Nenhum código SAE ou dado pessoal foi importado.
+- Os registros permanecem no armazenamento local do navegador/dispositivo.
+- Este pacote não cria sincronização com Google Drive ou contas multiusuário.
+- Teste com dados fictícios antes de uso institucional.

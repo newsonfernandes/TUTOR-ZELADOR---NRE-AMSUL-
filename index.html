@@ -8,7 +8,7 @@
 <style>
 :root{--green:#176b45;--dark:#17382a;--bg:#f2f6f3;--line:#d6e2da;--muted:#617168}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#203128;font:16px system-ui,-apple-system,Segoe UI,Arial}
-header{background:var(--green);color:white;padding:18px 16px;padding-top:max(18px,env(safe-area-inset-top));}
+header{background:var(--green);color:white;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}.brand{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px}.brand-logos{display:flex;align-items:center;gap:10px;flex:0 0 auto}.brand-logos img{height:66px;width:auto;max-width:145px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}.brand-title{min-width:0}.brand-title h1{margin:3px 0;font-size:23px}
 header small{font-size:11px;letter-spacing:.3px}header h1{margin:4px 0;font-size:23px}
 main{max-width:760px;margin:auto;padding:12px 12px 36px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
 h2{font-size:18px;margin:0 0 12px}.muted{font-size:13px;color:var(--muted)}
@@ -16,25 +16,25 @@ label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
 input,select,textarea{font:inherit;width:100%;border:1px solid #bdccc3;border-radius:10px;padding:12px;background:white;color:#203128}
 textarea{min-height:75px}button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 15px;background:var(--green);color:white;margin:5px 3px 5px 0;cursor:pointer}
 button.alt{background:#e7f0ea;color:var(--dark)}button:disabled{opacity:.5}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{display:inline-block;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:750;background:#fff1cf;color:#795400}.Em-andamento{background:#e1efff;color:#15518b}.Concluída{background:#ddf4e5;color:#176b45}.Não-resolvida{background:#fde6e6;color:#962d2d}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{display:inline-block;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:750;background:#fff1cf;color:#795400}
+.Em-andamento{background:#e1efff;color:#15518b}.Concluída{background:#ddf4e5;color:#176b45}.Não-resolvida{background:#fde6e6;color:#962d2d}
 .item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.photo{width:100%;max-height:300px;object-fit:contain;background:#edf2ee;border-radius:9px;margin-top:8px}
 .actions{display:flex;gap:6px;flex-wrap:wrap}.notice{background:#fff8e7;border:1px solid #ead9a8;padding:11px;border-radius:10px;font-size:13px}
 #installHint{display:none;background:#e7f0ea;border-radius:10px;padding:10px;margin:10px 0;font-size:13px}
-@media(max-width:420px){.row{grid-template-columns:1fr}button{width:100%;margin:4px 0}}
+@media(max-width:520px){.brand{align-items:flex-start;gap:8px}.brand-logos{gap:5px}.brand-logos img{height:48px;max-width:90px}.brand-title h1{font-size:19px}.brand-title small{font-size:9px}}@media(max-width:420px){.row{grid-template-columns:1fr}button{width:100%;margin:4px 0}}
 </style></head>
 <body>
-<header><small>GOVERNO DO ESTADO DO PARANÁ • NRE ÁREA METROPOLITANA SUL</small><h1>Tutor Zelador</h1><div>Registro de visitas técnicas escolares</div></header>
+<header><div class="brand"><div class="brand-logos"><img src="./imagens/brasao-parana.png" alt="Brasão oficial do Estado do Paraná"><img src="./imagens/logo-nre-amsul.png" alt="Logotipo do NRE Área Metropolitana Sul"></div><div class="brand-title"><small>GOVERNO DO ESTADO DO PARANÁ</small><h1>Tutor Zelador</h1><div>NRE Área Metropolitana Sul<br>Registro de visitas técnicas escolares</div></div></div></header>
 <main>
 <div id="installHint">Para instalar: use o menu do navegador e escolha “Adicionar à tela inicial”. A instalação exige que o sistema esteja publicado em endereço HTTPS.</div>
 <div class="notice"><b>Teste no celular:</b> permita o acesso à câmera e à localização quando solicitado. O registro da foto receberá uma identificação visual com escola, data, horário e localização. O endereço por extenso depende de internet; as coordenadas GPS são capturadas pelo aparelho.</div>
-
 <section class="card">
 <h2>Identificação da visita</h2>
-<label>Nome da escola *</label><input id="school" placeholder="Digite ou selecione a escola" required>
-<label>Município</label><input id="city" placeholder="Município">
+<label>Município *</label><select id="city" required><option value="">Selecione o município</option></select>
+<label>Instituição de ensino *</label><select id="school" required disabled><option value="">Primeiro selecione o município</option></select>
+<div id="schoolCategory" class="muted">A categoria da instituição aparecerá após a seleção.</div>
 <div class="row"><div><label>Tutor responsável</label><input id="tutor" placeholder="Nome do tutor"></div><div><label>Data da visita</label><input id="visitDate" type="date"></div></div>
 </section>
-
 <section class="card">
 <h2>Nova ocorrência</h2>
 <div class="row">
@@ -44,19 +44,16 @@ button.alt{background:#e7f0ea;color:var(--dark)}button:disabled{opacity:.5}
 <label>Observação / problema encontrado</label><textarea id="observation" placeholder="Descreva o que foi encontrado..."></textarea>
 <label>Intervenção / encaminhamento</label><textarea id="action" placeholder="O que precisa ser feito?"></textarea>
 <div class="row"><div><label>Situação</label><select id="status"><option>Pendente</option><option>Em andamento</option><option>Concluída</option><option>Não resolvida</option></select></div><div><label>Prazo previsto</label><input id="deadline" type="date"></div></div>
-<label>Fotos desta ocorrência</label>
-<input id="camera" type="file" accept="image/*" capture="environment" multiple>
+<label>Fotos desta ocorrência</label><input id="camera" type="file" accept="image/*" capture="environment" multiple>
 <p class="muted">Em cada captura, o sistema solicitará a posição GPS e gravará os dados visíveis na própria imagem.</p>
 <div class="actions"><button id="getGps" class="alt" type="button">Capturar localização GPS</button><span id="gpsText" class="muted">Localização ainda não capturada.</span></div>
 <button id="add" type="button">Salvar ocorrência</button>
 </section>
-
 <section class="card">
 <h2>Ocorrências e acompanhamento</h2>
 <p class="muted">Na próxima visita, selecione uma ocorrência e registre a verificação, novas fotos e a situação atualizada. O registro original é preservado.</p>
 <div id="records"></div>
 </section>
-
 <section class="card">
 <h2>Registrar retorno na próxima visita</h2>
 <label>Ocorrência anterior</label><select id="followId"></select>
@@ -66,12 +63,12 @@ button.alt{background:#e7f0ea;color:var(--dark)}button:disabled{opacity:.5}
 <button id="followGps" class="alt" type="button">Capturar GPS desta visita</button><span id="followGpsText" class="muted"></span>
 <button id="saveFollow">Salvar acompanhamento</button>
 </section>
-
 <section class="card">
-<h2>Dados deste aparelho</h2>
-<p class="muted">Os dados ficam armazenados neste navegador. Exporte uma cópia para transferir ou guardar os registros.</p>
-<button id="export" class="alt">Exportar registros (JSON)</button>
+<h2>Relatórios e dados deste aparelho</h2>
+<p class="muted">Gere um relatório para impressão ou para salvar em PDF. Os registros continuam armazenados neste navegador.</p>
+<button id="export" class="alt" type="button">Gerar relatório em PDF</button>
 <button id="clear" class="alt">Limpar dados deste aparelho</button>
+<p class="muted">Ao abrir a janela de impressão, escolha “Salvar como PDF” como destino. Em celular, use a opção “Salvar como PDF” no menu de impressão/compartilhamento, se disponível.</p>
 </section>
 </main>
 <script src="app.js"></script>
