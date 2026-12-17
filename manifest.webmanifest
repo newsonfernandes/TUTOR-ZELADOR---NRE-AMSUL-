@@ -1,0 +1,9 @@
+{
+  "name": "Tutor Zelador - NRE AMSul",
+  "short_name": "Tutor Zelador",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f6f3",
+  "theme_color": "#176b45",
+  "lang": "pt-BR"
+}

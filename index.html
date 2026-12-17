@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b45"><meta name="description" content="Registro de visitas técnicas escolares - NRE AMSul">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Tutor Zelador | NRE AMSul</title>
+<style>
+:root{--green:#176b45;--dark:#17382a;--bg:#f2f6f3;--line:#d6e2da;--muted:#617168}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#203128;font:16px system-ui,-apple-system,Segoe UI,Arial}
+header{background:var(--green);color:white;padding:18px 16px;padding-top:max(18px,env(safe-area-inset-top));}
+header small{font-size:11px;letter-spacing:.3px}header h1{margin:4px 0;font-size:23px}
+main{max-width:760px;margin:auto;padding:12px 12px 36px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}.muted{font-size:13px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input,select,textarea{font:inherit;width:100%;border:1px solid #bdccc3;border-radius:10px;padding:12px;background:white;color:#203128}
+textarea{min-height:75px}button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 15px;background:var(--green);color:white;margin:5px 3px 5px 0;cursor:pointer}
+button.alt{background:#e7f0ea;color:var(--dark)}button:disabled{opacity:.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{display:inline-block;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:750;background:#fff1cf;color:#795400}.Em-andamento{background:#e1efff;color:#15518b}.Concluída{background:#ddf4e5;color:#176b45}.Não-resolvida{background:#fde6e6;color:#962d2d}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.photo{width:100%;max-height:300px;object-fit:contain;background:#edf2ee;border-radius:9px;margin-top:8px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.notice{background:#fff8e7;border:1px solid #ead9a8;padding:11px;border-radius:10px;font-size:13px}
+#installHint{display:none;background:#e7f0ea;border-radius:10px;padding:10px;margin:10px 0;font-size:13px}
+@media(max-width:420px){.row{grid-template-columns:1fr}button{width:100%;margin:4px 0}}
+</style></head>
+<body>
+<header><small>GOVERNO DO ESTADO DO PARANÁ • NRE ÁREA METROPOLITANA SUL</small><h1>Tutor Zelador</h1><div>Registro de visitas técnicas escolares</div></header>
+<main>
+<div id="installHint">Para instalar: use o menu do navegador e escolha “Adicionar à tela inicial”. A instalação exige que o sistema esteja publicado em endereço HTTPS.</div>
+<div class="notice"><b>Teste no celular:</b> permita o acesso à câmera e à localização quando solicitado. O registro da foto receberá uma identificação visual com escola, data, horário e localização. O endereço por extenso depende de internet; as coordenadas GPS são capturadas pelo aparelho.</div>
+
+<section class="card">
+<h2>Identificação da visita</h2>
+<label>Nome da escola *</label><input id="school" placeholder="Digite ou selecione a escola" required>
+<label>Município</label><input id="city" placeholder="Município">
+<div class="row"><div><label>Tutor responsável</label><input id="tutor" placeholder="Nome do tutor"></div><div><label>Data da visita</label><input id="visitDate" type="date"></div></div>
+</section>
+
+<section class="card">
+<h2>Nova ocorrência</h2>
+<div class="row">
+<div><label>Ambiente</label><select id="environment"><option>Sala de aula</option><option>Banheiro</option><option>Cozinha</option><option>Refeitório</option><option>Biblioteca</option><option>Quadra</option><option>Pátio</option><option>Almoxarifado</option><option>Calçada externa</option><option>Central GLP</option><option>Depósito de merenda</option><option>Recepção / Secretaria</option><option>Sala administrativa</option><option>Sala dos professores</option><option>Outro</option></select></div>
+<div><label>Identificação do local</label><input id="place" placeholder="Ex.: Sala 1, banheiro bloco B"></div>
+</div>
+<label>Observação / problema encontrado</label><textarea id="observation" placeholder="Descreva o que foi encontrado..."></textarea>
+<label>Intervenção / encaminhamento</label><textarea id="action" placeholder="O que precisa ser feito?"></textarea>
+<div class="row"><div><label>Situação</label><select id="status"><option>Pendente</option><option>Em andamento</option><option>Concluída</option><option>Não resolvida</option></select></div><div><label>Prazo previsto</label><input id="deadline" type="date"></div></div>
+<label>Fotos desta ocorrência</label>
+<input id="camera" type="file" accept="image/*" capture="environment" multiple>
+<p class="muted">Em cada captura, o sistema solicitará a posição GPS e gravará os dados visíveis na própria imagem.</p>
+<div class="actions"><button id="getGps" class="alt" type="button">Capturar localização GPS</button><span id="gpsText" class="muted">Localização ainda não capturada.</span></div>
+<button id="add" type="button">Salvar ocorrência</button>
+</section>
+
+<section class="card">
+<h2>Ocorrências e acompanhamento</h2>
+<p class="muted">Na próxima visita, selecione uma ocorrência e registre a verificação, novas fotos e a situação atualizada. O registro original é preservado.</p>
+<div id="records"></div>
+</section>
+
+<section class="card">
+<h2>Registrar retorno na próxima visita</h2>
+<label>Ocorrência anterior</label><select id="followId"></select>
+<label>Nova situação</label><select id="followStatus"><option>Pendente</option><option>Em andamento</option><option>Concluída</option><option>Não resolvida</option></select>
+<label>Observação da verificação</label><textarea id="followNote" placeholder="O que foi constatado nesta visita?"></textarea>
+<label>Novas fotos da verificação</label><input id="followCamera" type="file" accept="image/*" capture="environment" multiple>
+<button id="followGps" class="alt" type="button">Capturar GPS desta visita</button><span id="followGpsText" class="muted"></span>
+<button id="saveFollow">Salvar acompanhamento</button>
+</section>
+
+<section class="card">
+<h2>Dados deste aparelho</h2>
+<p class="muted">Os dados ficam armazenados neste navegador. Exporte uma cópia para transferir ou guardar os registros.</p>
+<button id="export" class="alt">Exportar registros (JSON)</button>
+<button id="clear" class="alt">Limpar dados deste aparelho</button>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>

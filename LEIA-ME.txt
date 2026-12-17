@@ -1,0 +1,20 @@
+TUTOR ZELADOR - VERSAO DE TESTE PARA CELULAR
+
+1. Extraia o ZIP.
+2. Publique os arquivos em hospedagem HTTPS (ou servidor local HTTPS).
+3. Abra o endereço no Chrome/Edge do celular e permita câmera/localização.
+4. Use o menu do navegador > Adicionar à tela inicial.
+
+O campo Código SAE foi removido.
+As fotos são marcadas na própria imagem com nome da escola, data, horário,
+endereço aproximado (quando a consulta online consegue resolver) e coordenadas GPS.
+A localização exige permissão do usuário. O endereço por extenso depende de internet;
+sem rede, são mantidas as coordenadas GPS e o aviso de endereço não identificado.
+
+ATENÇÃO:
+- É uma versão de teste local/PWA, não homologada para uso institucional.
+- Registros ficam no armazenamento do navegador daquele aparelho.
+- Não existe sincronização com Google Drive nem banco central nesta versão.
+- Para sincronização real, autenticação, gestão de conflitos e armazenamento seguro,
+  será necessário backend e autorização da administração Google Workspace/SEED.
+- O serviço de geocodificação reversa usa Nominatim/OpenStreetMap quando há internet.
